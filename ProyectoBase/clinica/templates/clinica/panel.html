@@ -1,0 +1,39 @@
+{% extends 'clinica/base.html' %}
+{% block titulo %}Panel de Control{% endblock %}
+{% block contenido %}
+<h2 class="mb-4">Panel de Control</h2>
+<div class="row mb-4">
+    <div class="col-md-4">
+        <div class="card text-white bg-primary">
+            <div class="card-body text-center">
+                <h3>{{ total_pacientes }}</h3>
+                <p>Pacientes</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-white bg-success">
+            <div class="card-body text-center">
+                <h3>{{ total_doctores }}</h3>
+                <p>Doctores</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-white bg-info">
+            <div class="card-body text-center">
+                <h3>{{ total_horas }}</h3>
+                <p>Horas Médicas</p>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="row g-3">
+    <div class="col-md-4"><a href="{% url 'paciente_crear' %}" class="btn btn-outline-primary w-100"><i class="bi bi-person-plus"></i> Registrar Paciente</a></div>
+    <div class="col-md-4"><a href="{% url 'doctor_crear' %}" class="btn btn-outline-success w-100"><i class="bi bi-person-badge"></i> Registrar Doctor</a></div>
+    <div class="col-md-4"><a href="{% url 'hora_crear' %}" class="btn btn-outline-info w-100"><i class="bi bi-calendar-plus"></i> Registrar Hora</a></div>
+    <div class="col-md-4"><a href="{% url 'paciente_lista' %}" class="btn btn-outline-secondary w-100"><i class="bi bi-people"></i> Ver Pacientes</a></div>
+    <div class="col-md-4"><a href="{% url 'doctor_lista' %}" class="btn btn-outline-secondary w-100"><i class="bi bi-list-check"></i> Ver Doctores</a></div>
+    <div class="col-md-4"><a href="{% url 'hora_lista' %}" class="btn btn-outline-secondary w-100"><i class="bi bi-clock"></i> Ver Horas</a></div>
+</div>
+{% endblock %}
